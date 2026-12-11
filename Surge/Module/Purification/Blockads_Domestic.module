@@ -3,7 +3,7 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex / ByteValley Sync Hey-sayiwanna
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-10 15:50:08
+#!date = 2026-12-11 17:22:51
 #!arguments=Policy:境内服务
 #!arguments-desc=Policy 为出站策略或策略组名称，需与主配置完全一致；默认：境内服务。常见可填 DIRECT、Domestic、国内服务、🇨🇳 国内服务。
 #!arguments=京东_顶栏保留特价:1,京东_顶栏保留新品:0,京东_我的保留钱包:0,拼多多_保留底栏聊天:1,拼多多_保留底栏分类:0,拼多多_精简首页顶栏:2,拼多多_隐藏首页金刚区:1,拼多多_隐藏大促横幅与补贴栏:1,拼多多_保留百亿补贴入口:0,拼多多_精简个人中心:1,拼多多_去除信息流广告:1,拼多多_隐藏商品页问一问:0,拼多多_脚本引擎:jsc
