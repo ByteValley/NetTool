@@ -3,7 +3,7 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex / ByteValley Sync Hey-sayiwanna 杏九
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-12 17:52:12
+#!date = 2026-12-13 15:40:41
 #!arguments=Policy:境内服务
 #!arguments-desc=Policy 为出站策略或策略组名称，需与主配置完全一致；默认：境内服务。常见可填 DIRECT、Domestic、国内服务、🇨🇳 国内服务。
 #!arguments=京东_顶栏保留特价:1,京东_顶栏保留新品:0,京东_我的保留钱包:0,拼多多_保留底栏聊天:1,拼多多_保留底栏分类:0,拼多多_精简首页顶栏:2,拼多多_隐藏首页金刚区:1,拼多多_隐藏大促横幅与补贴栏:1,拼多多_保留百亿补贴入口:0,拼多多_精简个人中心:1,拼多多_去除信息流广告:1,拼多多_隐藏商品页问一问:0,拼多多_脚本引擎:jsc,淘宝_hide_home_icon_bar:true,淘宝_tab_hide_shangou:true,淘宝_tab_hide_guobu:true,淘宝_tab_hide_double12:true,淘宝_tab_hide_fliggy:true,淘宝_tab_hide_chuanda:true,淘宝_tab_hide_jujia:true,淘宝_tab_hide_meishi:true,淘宝_tab_hide_shuma:true,淘宝_tab_hide_xinpin:true,淘宝_tab_hide_yundong:true,淘宝_tab_hide_meizhuang:true,淘宝_tab_hide_huwai:true,淘宝_tab_hide_muying:true,淘宝_tab_hide_qiche:true,淘宝_tab_hide_yuanchandi:true,淘宝_mine_hide_coupon_card:true
