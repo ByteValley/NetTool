@@ -1,4 +1,4 @@
-/* Spotify 歌词增强 v2 (2.8.2-20261217) · Egern · ByteValley/NetTool · 简繁转换字表来自 OpenCC（Apache-2.0） */
+/* Spotify 歌词增强 v2 (2.8.3-20261217) · Egern · ByteValley/NetTool · 简繁转换字表来自 OpenCC（Apache-2.0） */
 // ---------------------------------------------------------------- Egern 原生入口（export default async function(ctx)）
 // 把 Egern 的 ctx 适配成 Surge 风格的 $request/$response/$done/$httpClient/$persistentStore，主体代码与 Surge 版完全相同。
 // 参数来自模块 env_schema → ctx.env（键名与 Surge 的 $argument 相同）。
@@ -167,7 +167,7 @@ function encodeIndependentLyrics(lyrics){
  * 运行环境：Surge（兼容 Egern / Loon 的 $httpClient / $persistentStore / $done）
  * ==========================================================================*/
 
-const VERSION = '2.8.2-20261217';
+const VERSION = '2.8.3-20261217';
 const TAG = '[Spotify歌词]';
 const STORE = {
   cache: 'SpotifyLyricsEnhanced.cache',
@@ -1010,7 +1010,7 @@ function rewriteOriginal(request, response, original, comp, suffix) {
     if (altMsg) inner.push(altMsg);
     parts.push(pbLen(1, concatBytes(inner)));
   }
-  const body = concatBytes(parts);
+  const body = iosConvLabels(concatBytes(parts));
   return { status: 200, headers, body, bodyBytes: body };
 }
 
@@ -1102,6 +1102,27 @@ function syntheticLyricsId(trackId) {
   let h = 0x811c9dc5;
   for (const ch of String(trackId || '')) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
   return String(9000000000 + (h % 999999999));
+}
+// iOS 只显示语言为 zh-Hans 的译文(9)（真机：繁→简与外语译文能显示，简→繁的 zh-Hant 不显示）。
+// 简→繁时照能显示的繁→简写法：9 的语言标 zh-Hans（内容仍是繁体），10 标 zh-Hant（Spotify 自己给这些歌也标 zh-Hant），19 若有也改 zh-Hans。
+// 只改 Protobuf（iOS）；桌面端走 JSON，不受影响。
+function iosConvLabels(bytes) {
+  try {
+    let changed = false;
+    const parts = pbRead(bytes).map(top => {
+      if (top.field !== 1 || top.wire !== 2) return top.raw;
+      const inner = pbRead(top.value);
+      const isHantAlt = f => f.field === 9 && f.wire === 2 && utf8(pbRead(f.value).find(h => h.field === 1 && h.wire === 2)?.value) === 'zh-Hant';
+      if (!inner.some(isHantAlt) || inner.some(f => f.field === 9 && f.wire === 2 && !isHantAlt(f) && utf8(pbRead(f.value).find(h => h.field === 1)?.value) === 'zh-Hans')) return top.raw;
+      changed = true;
+      const out = inner.map(f => isHantAlt(f) ? pbLen(9, concatBytes(pbRead(f.value).map(h => h.field === 1 && h.wire === 2 ? pbLen(1, toBytes('zh-Hans')) : h.raw)))
+        : f.field === 10 && f.wire === 2 ? pbLen(10, toBytes('zh-Hant'))
+        : f.field === TPL_ALT_LANG && f.wire === 2 ? pbLen(TPL_ALT_LANG, toBytes('zh-Hans')) : f.raw);
+      if (!inner.some(f => f.field === 10 && f.wire === 2)) out.push(pbLen(10, toBytes('zh-Hant')));
+      return pbLen(1, concatBytes(out));
+    });
+    return changed ? concatBytes(parts) : bytes;
+  } catch { return bytes; }
 }
 function fromLyricsTemplate(tplBytes, lyrics, lyricsId) {
   const altLang = (lyrics.alternatives || []).find(a => a?.language && a?.lines?.length)?.language || '';
@@ -1261,6 +1282,7 @@ async function handleColorLyrics(request, response, cfg, transport = httpTranspo
       catch (e) { tl.core('模板替换失败（' + e.message + '），用构造响应'); }
     }
   }
+  if (out.bodyBytes) { const body = iosConvLabels(out.bodyBytes); if (body !== out.bodyBytes) out = { ...out, body, bodyBytes: body }; }
   if (cfg.debug && out.bodyBytes) recordShape('built', id, out.bodyBytes);
   const auxNote = Object.entries(built.aux.used).map(([k, u]) => FIELD_NAME[k] + ' ' + u.cover + '/' + u.total + '（' + u.label + '）')
     .concat(built.comp.nConv ? [CONV_LABEL[built.conv.dir] + ' ' + built.comp.nConv + ' 行'] : []).join('，') + (built.comp.alt ? '｜小字译文' : '');
