@@ -1,4 +1,4 @@
-/* Spotify 歌词增强 v2 (2.8.3-20261217) · Egern · ByteValley/NetTool · 简繁转换字表来自 OpenCC（Apache-2.0） */
+/* Spotify 歌词增强 v2 (2.8.4-20261217) · Egern · ByteValley/NetTool · 简繁转换字表来自 OpenCC（Apache-2.0） */
 // ---------------------------------------------------------------- Egern 原生入口（export default async function(ctx)）
 // 把 Egern 的 ctx 适配成 Surge 风格的 $request/$response/$done/$httpClient/$persistentStore，主体代码与 Surge 版完全相同。
 // 参数来自模块 env_schema → ctx.env（键名与 Surge 的 $argument 相同）。
@@ -167,7 +167,7 @@ function encodeIndependentLyrics(lyrics){
  * 运行环境：Surge（兼容 Egern / Loon 的 $httpClient / $persistentStore / $done）
  * ==========================================================================*/
 
-const VERSION = '2.8.3-20261217';
+const VERSION = '2.8.4-20261217';
 const TAG = '[Spotify歌词]';
 const STORE = {
   cache: 'SpotifyLyricsEnhanced.cache',
@@ -1277,7 +1277,9 @@ async function handleColorLyrics(request, response, cfg, transport = httpTranspo
   if (out.bodyBytes) {
     const tpl = original && !original.json ? { bytes: original.bytes, from: '原响应' } : loadLyricsTemplate();
     if (tpl) {
-      const lyricsId = tpl.from === '原响应' ? null : syntheticLyricsId(id);
+      // 歌词已换成外部来源：歌词 ID 一律用本歌专属 ID（同 ukix 用外部来源 ID）。沿用 Spotify 的 ID 时 iOS 按该 ID 判断翻译，
+      // 只给「关闭」（真机：同样的 10/9 标注，专属 ID 的《Panama》能显示译文，Spotify ID 的《清空》不能）
+      const lyricsId = syntheticLyricsId(id);
       try { const body = fromLyricsTemplate(tpl.bytes, built.lyrics, lyricsId); out = { ...out, body, bodyBytes: body }; tplNote = '｜模板：' + tpl.from + (lyricsId ? '（歌词ID ' + lyricsId + '）' : ''); }
       catch (e) { tl.core('模板替换失败（' + e.message + '），用构造响应'); }
     }
