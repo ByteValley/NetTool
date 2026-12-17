@@ -1,4 +1,4 @@
-/* Spotify 歌词增强 v2 (2.8.1-20261201) · Egern · ByteValley/NetTool · 简繁转换字表来自 OpenCC（Apache-2.0） */
+/* Spotify 歌词增强 v2 (2.8.2-20261217) · Egern · ByteValley/NetTool · 简繁转换字表来自 OpenCC（Apache-2.0） */
 // ---------------------------------------------------------------- Egern 原生入口（export default async function(ctx)）
 // 把 Egern 的 ctx 适配成 Surge 风格的 $request/$response/$done/$httpClient/$persistentStore，主体代码与 Surge 版完全相同。
 // 参数来自模块 env_schema → ctx.env（键名与 Surge 的 $argument 相同）。
@@ -167,7 +167,7 @@ function encodeIndependentLyrics(lyrics){
  * 运行环境：Surge（兼容 Egern / Loon 的 $httpClient / $persistentStore / $done）
  * ==========================================================================*/
 
-const VERSION = '2.8.1-20261201';
+const VERSION = '2.8.2-20261217';
 const TAG = '[Spotify歌词]';
 const STORE = {
   cache: 'SpotifyLyricsEnhanced.cache',
@@ -1004,6 +1004,7 @@ function rewriteOriginal(request, response, original, comp, suffix) {
         inner.push(pbLen(2, concatBytes(pbRead(g.value).map(h => h.field === 2 && h.wire === 2 ? pbLen(2, toBytes(utf8(h.value) + '\n' + extra)) : h.raw))));
       } else if (g.field === 5 && g.wire === 2 && suffix) inner.push(pbLen(5, toBytes(utf8(g.value) + suffix)));
       else if (g.field === 9 && g.wire === 2 && altMsg && utf8(pbRead(g.value).find(h => h.field === 1 && h.wire === 2)?.value) === comp.altLang) continue;
+      else if (g.field === TPL_ALT_LANG && g.wire === 2 && altMsg) inner.push(pbLen(TPL_ALT_LANG, toBytes(comp.altLang)));
       else inner.push(g.raw);
     }
     if (altMsg) inner.push(altMsg);
@@ -1078,6 +1079,9 @@ function recordShape(kind, id, bytes, depth = 3) {
 // ---------------------------------------------------------------- Spotify 响应模板（Protobuf）
 // 歌词字段：1=同步类型 2=歌词行 9=译文(alternatives) 17=预览行；其余（3/4/5 提供方与 ID、8、10 语言、14、19…）保留
 const TPL_REPLACED = new Set([1, 2, 9, 17]);
+// 字段 19：iOS 只显示语言与它相同的那份译文(9)。沿用 Spotify 原值（多为 zh-Hans）时，简→繁的 zh-Hant 译文不显示；
+// 2.7.0 之前从零构造的响应没有 19，所以当时正常。加了译文就把 19 改成译文语言。
+const TPL_ALT_LANG = 19;
 function stripLyricsTemplate(bytes) {
   return concatBytes(pbRead(bytes).map(top => top.field === 1 && top.wire === 2
     ? pbLen(1, concatBytes(pbRead(top.value).filter(f => !TPL_REPLACED.has(f.field)).map(f => f.raw)))
@@ -1100,6 +1104,7 @@ function syntheticLyricsId(trackId) {
   return String(9000000000 + (h % 999999999));
 }
 function fromLyricsTemplate(tplBytes, lyrics, lyricsId) {
+  const altLang = (lyrics.alternatives || []).find(a => a?.language && a?.lines?.length)?.language || '';
   const line = l => concatBytes([Uint8Array.from(pbVarint(8)), Uint8Array.from(pbVarint(Math.max(0, Number(l.startTimeMs) || 0))), pbLen(2, toBytes(l.words))]);
   const ours = [
     Uint8Array.from([8, ...pbVarint(lyrics.syncType === 'LINE_SYNCED' ? 1 : 0)]),
@@ -1115,7 +1120,8 @@ function fromLyricsTemplate(tplBytes, lyrics, lyricsId) {
     const kept = pbRead(top.value).filter(f => !TPL_REPLACED.has(f.field)).map(f =>
       f.field === 5 && f.wire === 2 ? pbLen(5, toBytes(lyrics.providerDisplayName))
         : f.field === 4 && f.wire === 2 && lyricsId ? pbLen(4, toBytes(lyricsId))
-        : f.field === 10 && f.wire === 2 && lyrics.language ? pbLen(10, toBytes(lyrics.language)) : f.raw);
+        : f.field === 10 && f.wire === 2 && lyrics.language ? pbLen(10, toBytes(lyrics.language))
+        : f.field === TPL_ALT_LANG && f.wire === 2 && altLang ? pbLen(TPL_ALT_LANG, toBytes(altLang)) : f.raw);
     return pbLen(1, concatBytes([...ours, ...kept]));
   });
   if (!found) throw Error('模板缺少歌词字段');
