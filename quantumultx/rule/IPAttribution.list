@@ -1,0 +1,61 @@
+# NAME: IPAttribution
+# AUTHOR: ByteValley
+# UPDATED: 2026-12-18
+# Candidate API domains; not device-verified. Shared APIs may carry other traffic.
+
+# > Douyin
+HOST-SUFFIX,amemv.com,proxy
+
+# > Toutiao
+HOST-SUFFIX,toutiaoapi.com,proxy
+
+# > Xiaohongshu
+HOST,edith.xiaohongshu.com,proxy
+
+# > Bilibili
+HOST,api.bilibili.com,proxy
+HOST,app.bilibili.com,proxy
+
+# > Weibo
+HOST,api.weibo.cn,proxy
+HOST,api.weibo.com,proxy
+
+# > Kuaishou
+HOST-SUFFIX,gifshow.com,proxy
+HOST-SUFFIX,ksapisrv.com,proxy
+
+# > Zhihu
+HOST,api.zhihu.com,proxy
+HOST,www.zhihu.com,proxy
+
+# > Tieba
+HOST,tieba.baidu.com,proxy
+HOST,tiebac.baidu.com,proxy
+HOST,c.tieba.baidu.com,proxy
+
+# > WeChat
+HOST,mp.weixin.qq.com,proxy
+
+# > Douban
+HOST,frodo.douban.com,proxy
+
+# > Coolapk
+HOST,api.coolapk.com,proxy
+
+# > TapTap
+HOST,api.taptapdada.com,proxy
+
+# > NetEase
+HOST,god.gameyw.netease.com,proxy
+
+# > NGA
+HOST,ngabbs.com,proxy
+
+# > Xiaoheihe
+HOST,api.xiaoheihe.cn,proxy
+
+# > Skland
+HOST,zonai.skland.com,proxy
+
+# > Qidian
+HOST,druidv6.if.qidian.com,proxy
