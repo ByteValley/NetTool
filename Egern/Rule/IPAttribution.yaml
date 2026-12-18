@@ -1,0 +1,31 @@
+# NAME: IPAttribution
+# AUTHOR: ByteValley
+# UPDATED: 2026-12-18
+# Candidate API domains; not device-verified. Shared APIs may carry other traffic.
+
+domain_set:
+  - edith.xiaohongshu.com
+  - api.bilibili.com
+  - app.bilibili.com
+  - api.weibo.cn
+  - api.weibo.com
+  - api.zhihu.com
+  - www.zhihu.com
+  - tieba.baidu.com
+  - tiebac.baidu.com
+  - c.tieba.baidu.com
+  - mp.weixin.qq.com
+  - frodo.douban.com
+  - api.coolapk.com
+  - api.taptapdada.com
+  - god.gameyw.netease.com
+  - ngabbs.com
+  - api.xiaoheihe.cn
+  - zonai.skland.com
+  - druidv6.if.qidian.com
+
+domain_suffix_set:
+  - amemv.com
+  - toutiaoapi.com
+  - gifshow.com
+  - ksapisrv.com
