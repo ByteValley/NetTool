@@ -1,0 +1,61 @@
+# NAME: IPAttribution
+# AUTHOR: ByteValley
+# UPDATED: 2026-12-18
+# Candidate API domains; not device-verified. Shared APIs may carry other traffic.
+
+# > Douyin
+DOMAIN-SUFFIX,amemv.com
+
+# > Toutiao
+DOMAIN-SUFFIX,toutiaoapi.com
+
+# > Xiaohongshu
+DOMAIN,edith.xiaohongshu.com
+
+# > Bilibili
+DOMAIN,api.bilibili.com
+DOMAIN,app.bilibili.com
+
+# > Weibo
+DOMAIN,api.weibo.cn
+DOMAIN,api.weibo.com
+
+# > Kuaishou
+DOMAIN-SUFFIX,gifshow.com
+DOMAIN-SUFFIX,ksapisrv.com
+
+# > Zhihu
+DOMAIN,api.zhihu.com
+DOMAIN,www.zhihu.com
+
+# > Tieba
+DOMAIN,tieba.baidu.com
+DOMAIN,tiebac.baidu.com
+DOMAIN,c.tieba.baidu.com
+
+# > WeChat
+DOMAIN,mp.weixin.qq.com
+
+# > Douban
+DOMAIN,frodo.douban.com
+
+# > Coolapk
+DOMAIN,api.coolapk.com
+
+# > TapTap
+DOMAIN,api.taptapdada.com
+
+# > NetEase
+DOMAIN,god.gameyw.netease.com
+
+# > NGA
+DOMAIN,ngabbs.com
+
+# > Xiaoheihe
+DOMAIN,api.xiaoheihe.cn
+
+# > Skland
+DOMAIN,zonai.skland.com
+
+# > Qidian
+DOMAIN,druidv6.if.qidian.com
