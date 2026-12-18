@@ -1,4 +1,4 @@
-/* Spotify 歌词增强 v2 (2.8.5-20261218) · Egern · ByteValley/NetTool · 简繁转换字表来自 OpenCC（Apache-2.0） */
+/* Spotify 歌词增强 v2 (0.0.1) · Egern · ByteValley/NetTool · 简繁转换字表来自 OpenCC（Apache-2.0） */
 // ---------------------------------------------------------------- Egern 原生入口（export default async function(ctx)）
 // 把 Egern 的 ctx 适配成 Surge 风格的 $request/$response/$done/$httpClient/$persistentStore，主体代码与 Surge 版完全相同。
 // 参数来自模块 env_schema → ctx.env（键名与 Surge 的 $argument 相同）。
@@ -167,7 +167,7 @@ function encodeIndependentLyrics(lyrics){
  * 运行环境：Surge（兼容 Egern / Loon 的 $httpClient / $persistentStore / $done）
  * ==========================================================================*/
 
-const VERSION = '2.8.5-20261218';
+const VERSION = '0.0.1';
 const TAG = '[Spotify歌词]';
 const STORE = {
   cache: 'SpotifyLyricsEnhanced.cache',
