@@ -3,7 +3,7 @@
 #!author = RuCu6 Keywos fmz200 可莉🅥 QingRex / ByteValley Sync Hey-sayiwanna 杏九
 #!category = Block Ads
 #!tag = 广告拦截模块
-#!date = 2026-12-19 06:20:38
+#!date = 2026-12-20 05:37:05
 #!arguments=Policy:境内服务
 #!arguments-desc=Policy 为出站策略或策略组名称，需与主配置完全一致；默认：境内服务。常见可填 DIRECT、Domestic、国内服务、🇨🇳 国内服务。
 #!arguments=百度贴吧_per_filter_video_thread:"true",IT之家_removePinnedArticles:false,IT之家_removeAllBanners:false,Spotify_tab:false,Spotify_useractivity:true,网易云音乐_MY:false,网易云音乐_DT:false,网易云音乐_FX:false,网易云音乐_PRGG:false,网易云音乐_PRRK:false,网易云音乐_PRDRD:false,网易云音乐_PRSCVPT:false,网易云音乐_PRST:false,网易云音乐_PRRR:false,网易云音乐_HMPR:false,网易云音乐_PRMST:false,网易云音乐_PRCN:false
