@@ -84,7 +84,8 @@ write(path.join(ROOT, 'Surge/Module/Extension/ScriptHub.module'), surge.trimEnd(
 // ---------- Loon ----------
 let loon = read('modules/script-hub.loon.plugin')
 loon = replaceOnce(loon, `${UP_RAW}script-converter.js`, `${MY_RAW}script-converter.js`)
-write(path.join(ROOT, 'Loon/Plugin/Enhancement/ScriptHub.lpx'), loon.trimEnd() + '\n')
+loon = replaceOnce(loon, '#!tag=工具\n', '#!tag=功能拓展\n')
+write(path.join(ROOT, 'Loon/Plugin/Extension/ScriptHub.lpx'), loon.trimEnd() + '\n')
 
 // ---------- Egern：匹配规则取自上游，参数改用 env_schema ----------
 const upstreamEgern = read('modules/script-hub.egern.yaml')
@@ -135,5 +136,5 @@ const yaml = [
   '      - script.hub',
   "      - '*.script.hub'",
 ]
-write(path.join(ROOT, 'Egern/Module/Enhancement/ScriptHub.yaml'), yaml.join('\n') + '\n')
+write(path.join(ROOT, 'Egern/Module/Extension/ScriptHub.yaml'), yaml.join('\n') + '\n')
 console.log('已生成 Surge / Loon / Egern 三个版本')
