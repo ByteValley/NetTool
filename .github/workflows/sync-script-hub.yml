@@ -1,0 +1,48 @@
+name: Sync Script Hub
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "50 18 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-script-hub
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout Script-Hub upstream
+        run: git clone --depth 1 https://github.com/Script-Hub-Org/Script-Hub.git "$RUNNER_TEMP/script-hub"
+
+      - name: Install build dependency
+        run: |
+          mkdir -p "$RUNNER_TEMP/deps"
+          npm install --prefix "$RUNNER_TEMP/deps" --ignore-scripts --no-audit --no-fund eslint@8.57.1
+
+      # 补丁对不上或测试不通过时在这里失败，仓库保持上一个可用版本
+      - name: Build and test
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/deps/node_modules"
+          node Scripts/Enhancement/ScriptHub/build.mjs "$RUNNER_TEMP/script-hub"
+          node Scripts/Enhancement/ScriptHub/test.mjs "$RUNNER_TEMP/script-hub"
+
+      - name: Commit changes
+        run: |
+          git add Scripts/Enhancement/ScriptHub Surge/Module/Enhancement/ScriptHub.module Loon/Plugin/Enhancement/ScriptHub.lpx Egern/Module/Enhancement/ScriptHub.yaml
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync Script Hub modules"
+          git push
