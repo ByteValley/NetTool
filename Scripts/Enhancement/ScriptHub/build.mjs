@@ -78,6 +78,7 @@ for (const name of NAMES) {
 // ---------- Surge ----------
 let surge = read('modules/script-hub.surge.sgmodule')
 surge = replaceOnce(surge, `${UP_RAW}script-converter.js, timeout=300`, `${MY_RAW}script-converter.js, timeout=300, argument=Notify={{{Notify}}}`)
+surge = replaceOnce(surge, '#!category=工具\n', '#!category=功能拓展\n')
 write(path.join(ROOT, 'Surge/Module/Enhancement/ScriptHub.module'), surge.trimEnd() + '\n')
 
 // ---------- Loon ----------
